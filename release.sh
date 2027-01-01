@@ -1,5 +1,5 @@
 #!/bin/bash -
-VERSION=2.4.0
+VERSION=2.4.1
 
 # Check if release already exists
 if gh release view $VERSION --repo owlcms/owlcms-cloud &>/dev/null; then

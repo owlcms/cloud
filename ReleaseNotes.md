@@ -1,4 +1,6 @@
 New in 2.4
+- 2.4.1: the list of applications no longer fails to load when the location of your address is unknown.
+- 2.4.1: Technical: replaced obsolete calls in the location and login code.
 - No changes in features or behavior.
 - Security: the cloud application now runs on Java 25.0.5.1, which has the fix for Java4Shell.
 - Technical: updated to Vaadin 25.4.1, and updated the library that finds the location of the user.
