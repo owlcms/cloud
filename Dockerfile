@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
 #Stage 1
 # initialize build and set base image for first stage
-FROM maven:3.9-eclipse-temurin-25 AS stage1
+FROM maven:3.10-eclipse-temurin-25-noble AS stage1
 # speed up Maven JVM a bit
 ENV MAVEN_OPTS="-XX:+TieredCompilation -XX:TieredStopAtLevel=1"
 ENV DEBIAN_FRONTEND=noninteractive
-RUN apt update && apt install -y gettext-base && rm -rf /var/lib/apt/lists/*
+RUN apt update && apt install -y gettext-base libatomic1 && rm -rf /var/lib/apt/lists/*
 # set working directory
 WORKDIR /app
 # copy just pom.xml
@@ -23,12 +23,14 @@ ARG VERSION=1.0.0
 # compile the source code and package it in a jar file
 RUN mvn clean package -P production -Dmaven.test.skip=true -Drevision=${VERSION}
 
-FROM eclipse-temurin:25-jdk-jammy
+# same image as OWLCMS; the version is explicit so that it has the Java security fixes.
+# Keep the same Ubuntu version (24.04, noble) in both stages: envsubst is copied from stage1.
+FROM sapmachine:25.0.5.1-jre-ubuntu
 WORKDIR /app
 ENV FLYCTL_INSTALL=/app/fly
 ENV DEBIAN_FRONTEND=noninteractive
 # put required utilities in /app/fly/bin
-# The temurin jammy image ships neither curl nor wget, so install curl first.
+# The sapmachine image ships neither curl nor wget, so install curl first.
 RUN <<EOF
 set -eux
 apt-get update
@@ -51,4 +53,4 @@ COPY --from=stage1 /app/src/main/resources/GeoLite2/GeoLite2-City.mmdb /app
 EXPOSE 8080
 # No explicit -Xmx: the JVM sizes the heap from the machine's memory
 # (MaxRAMPercentage=25 of the 512MB in owlcms-cloud.toml, so ~128MB).
-ENTRYPOINT ["/opt/java/openjdk/bin/java", "-jar", "fly-manager.jar"]
+ENTRYPOINT ["java", "-jar", "fly-manager.jar"]
