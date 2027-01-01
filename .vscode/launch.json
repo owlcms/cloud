@@ -10,7 +10,6 @@
             "request": "launch",
             "mainClass": "app.owlcms.fly.Main",
             "vmArgs": "-Dserver.port=8084 -Dvaadin.devmode.devTools.enabled=false --enable-native-access=ALL-UNNAMED -XX:+AllowEnhancedClassRedefinition -XX:HotswapAgent=fatjar",
-            "projectName": "fly-manager",
             "console": "integratedTerminal"
         },
         {
