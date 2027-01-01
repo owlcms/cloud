@@ -50,8 +50,12 @@ public class GeoLocator {
 				return null;
 			}
 			CityResponse val = geoDatabaseReader2.city(InetAddress.getByName(ipAddressString));
-			Location loc = val.getLocation();
-			return new EarthLocation(val.getCity().getName(), "", loc.getLatitude(), loc.getLongitude());
+			Location loc = val.location();
+			if (loc.latitude() == null || loc.longitude() == null) {
+				// the database has no coordinates for this address
+				return null;
+			}
+			return new EarthLocation(val.city().name(), "", loc.latitude(), loc.longitude());
 		} catch (IOException | GeoIp2Exception e) {
 			logger./**/warn/**/(e.getMessage());
 		}

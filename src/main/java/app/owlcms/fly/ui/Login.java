@@ -27,12 +27,13 @@ public class Login extends LoginOverlay {
 		this.setCallback(callbackArg);
 		this.setTokenConsumer(tokenConsumerArg);
 		LoginOverlay loginOverlay = this;
-		LoginI18n i18n = LoginI18n.createDefault();
-		LoginI18n.Form i18nForm = i18n.getForm();
+		// texts that are not set use the defaults of the login component
+		LoginI18n i18n = new LoginI18n();
+		LoginI18n.Form i18nForm = new LoginI18n.Form();
 		i18nForm.setTitle("Log in to fly.io");
 		i18n.setForm(i18nForm);
 
-		LoginI18n.ErrorMessage i18nErrorMessage = i18n.getErrorMessage();
+		LoginI18n.ErrorMessage i18nErrorMessage = new LoginI18n.ErrorMessage();
 		i18nErrorMessage.setMessage(
 		        "Check that you are using your fly.io credentials.  If you have forgotten your password, go to the fly.io site to recover it.");
 		i18n.setErrorMessage(i18nErrorMessage);
