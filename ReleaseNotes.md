@@ -1,3 +1,8 @@
+New in 2.4
+- No changes in features or behavior.
+- Security: the cloud application now runs on Java 25.0.5.1, which has the fix for Java4Shell.
+- Technical: updated to Vaadin 25.4.1, and updated the library that finds the location of the user.
+
 New in 2.3
 - OWLCMS 69 and later: the control panel version comes from the OWLCMS image; the cloud no longer overrides it.
 - OWLCMS 69 and later: each OWLCMS app gets a control panel token, needed for privileged actions that expect the operator to have access to the cloud console. Copy it with the copy icon; Generate/Regenerate replaces it.
